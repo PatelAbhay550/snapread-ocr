@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snapread-ocr.vercel.app/sitemap.xml

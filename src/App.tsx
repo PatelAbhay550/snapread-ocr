@@ -15,6 +15,39 @@ import { languageLabel, type OcrItem, type OcrLanguage } from './types';
 
 const REPO_URL = 'https://github.com/PatelAbhay550/snapread-ocr';
 
+const FAQS = [
+  {
+    question: 'How do I turn an image into text?',
+    answer:
+      'Drop one or more images into the upload panel, or click it to browse your files. SnapRead reads them one at a time and puts the editable text in a result box. Fix any mistakes, then copy the text or download it as a .txt file.',
+  },
+  {
+    question: 'Are my images uploaded to a server?',
+    answer:
+      'No. OCR runs in your browser with Tesseract.js, so your images stay on your device. The OCR engine and language data download once from a public CDN and are cached after that.',
+  },
+  {
+    question: 'Is SnapRead free?',
+    answer:
+      'Yes. SnapRead is free and open source, with no account and no paid tiers. There are no daily limits.',
+  },
+  {
+    question: 'Which image formats and languages are supported?',
+    answer:
+      'Use PNG, JPG, WEBP, BMP, or GIF images up to 15 MB each, with up to 20 images in one batch. Text language can be English, Hindi, Spanish, French, German, or Portuguese.',
+  },
+  {
+    question: 'Can I edit or export the OCR text?',
+    answer:
+      'Yes. Each result is editable before you export it. Copy one result, copy the whole batch, or download a single result or the full batch as a .txt file.',
+  },
+  {
+    question: 'How accurate is the OCR?',
+    answer:
+      'Clear photos of printed text work best. Accuracy depends on lighting, blur, contrast, and language. Review each result and fix mistakes in the text box before export. Handwriting may be less accurate.',
+  },
+];
+
 function GitHubIcon({ size = 18 }: { size?: number }) {
   return (
     <svg
@@ -287,14 +320,14 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <h1 id="hero-title">
-              Every photo,
+              Image to text,
               <br />
               <em>read in seconds.</em>
             </h1>
 
             <p className="hero-lead">
-              Turn receipts, notes and labels into clean, editable text. Drop in a batch and let
-              SnapRead read it.
+              Turn receipts, notes and labels into clean, editable text with image OCR that runs in
+              your browser. Drop in a batch and let SnapRead read it.
             </p>
 
             <p className="hero-meta">
@@ -393,6 +426,28 @@ function App() {
             </div>
           </section>
         )}
+
+        <section className="guide" id="faq" aria-labelledby="faq-title">
+          <div className="guide-intro">
+            <h2 id="faq-title">
+              Image to text, <em>without the upload.</em>
+            </h2>
+            <p>
+              SnapRead is a free OCR tool for receipts, typed notes, labels, screenshots and scanned
+              pages. Tesseract.js runs in a Web Worker on your device, so the images you add stay in
+              your browser. Edit each result, then copy it or save the batch as a text file.
+            </p>
+          </div>
+
+          <div className="faq-list">
+            {FAQS.map((faq) => (
+              <details key={faq.question} className="faq-item">
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
