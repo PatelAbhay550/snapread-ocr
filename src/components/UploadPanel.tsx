@@ -1,11 +1,4 @@
-import {
-  ChevronDown,
-  ImagePlus,
-  Images,
-  Languages,
-  LockKeyhole,
-  Plus,
-} from 'lucide-react';
+import { ChevronDown, ImagePlus, Plus } from 'lucide-react';
 import { LANGUAGES, MAX_FILES, type OcrLanguage } from '../types';
 
 interface UploadPanelProps {
@@ -23,27 +16,19 @@ export function UploadPanel({
   onLanguageChange,
   onBrowse,
 }: UploadPanelProps) {
-  const statusLabel = hasImages ? (isBusy ? 'READING BATCH' : 'BATCH READY') : 'NEW BATCH';
+  const title = hasImages ? (isBusy ? 'Reading batch' : 'Batch ready') : 'Add images';
 
   return (
     <section className="upload-panel" aria-label="Upload images for OCR">
-      <div className="panel-topbar">
-        <span className="window-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>{statusLabel}</span>
-        <span className="panel-local">
-          <LockKeyhole size={12} aria-hidden="true" />
-          LOCAL ONLY
-        </span>
+      <div className="panel-head">
+        <span className="panel-title">{title}</span>
+        <span className="panel-note">Runs on this device</span>
       </div>
 
       {hasImages ? (
         <button type="button" className="add-more-zone" onClick={onBrowse}>
           <span className="add-icon" aria-hidden="true">
-            <Plus size={22} />
+            <Plus size={21} />
           </span>
           <span className="add-copy">
             <strong>Add more images</strong>
@@ -63,16 +48,13 @@ export function UploadPanel({
           <span className="dropzone-sub">
             or <u>browse your files</u>
           </span>
-          <span className="dropzone-meta">PNG, JPG, WEBP, BMP or GIF · up to 15 MB each</span>
+          <span className="dropzone-meta">PNG, JPG, WEBP, BMP or GIF. Up to 15 MB each.</span>
         </button>
       )}
 
       <div className="upload-options">
         <div className="language-control">
-          <label htmlFor="ocr-language">
-            <Languages size={14} aria-hidden="true" />
-            Text language
-          </label>
+          <label htmlFor="ocr-language">Text language</label>
           <div className="select-wrap">
             <select
               id="ocr-language"
@@ -90,10 +72,7 @@ export function UploadPanel({
           </div>
         </div>
 
-        <span className="limit-note">
-          <Images size={15} aria-hidden="true" />
-          Up to {MAX_FILES} images at once
-        </span>
+        <span className="limit-note">Up to {MAX_FILES} images at once</span>
       </div>
     </section>
   );

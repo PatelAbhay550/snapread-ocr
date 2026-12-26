@@ -20,7 +20,7 @@ No account. No server upload. Just text.
 - [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vite.dev/)
 - [Tesseract.js](https://tesseract.js.org/) for browser-based OCR
-- [Lucide](https://lucide.dev/) icons
+- [Lucide](https://lucide.dev/) for action icons
 - Local Manrope and Newsreader fonts via Fontsource
 
 ## Run locally
@@ -60,6 +60,7 @@ src/
     useOcrQueue.ts         OCR worker lifecycle, file validation and processing queue
   types.ts                 Shared types, limits and language list
   styles.css               Responsive styles and motion
+DESIGN.md                  Visual direction and design tokens
 ```
 
 ## Deploy to Vercel

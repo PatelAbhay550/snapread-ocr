@@ -1,23 +1,17 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
 import {
-  ArrowRight,
   Check,
-  CircleAlert,
   Copy,
   Download,
-  ImagePlus,
-  Images,
   Plus,
   ScanLine,
-  ScanText,
-  ShieldCheck,
   Trash2,
   X,
 } from 'lucide-react';
 import { ResultCard } from './components/ResultCard';
 import { UploadPanel } from './components/UploadPanel';
 import { useOcrQueue } from './hooks/useOcrQueue';
-import type { OcrItem, OcrLanguage } from './types';
+import { languageLabel, type OcrItem, type OcrLanguage } from './types';
 
 const REPO_URL = 'https://github.com/PatelAbhay550/snapread-ocr';
 
@@ -278,15 +272,10 @@ function App() {
           <span className="brand-mark" aria-hidden="true">
             <ScanLine size={21} strokeWidth={2.4} />
           </span>
-          <span className="brand-name">
-            Snap<span>Read</span>
-          </span>
+          <span className="brand-name">SnapRead</span>
         </a>
 
         <nav className="site-nav" aria-label="Main navigation">
-          <a href="#workspace">Upload</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#privacy">Privacy</a>
           <a className="github-link" href={REPO_URL} target="_blank" rel="noreferrer">
             <GitHubIcon size={17} />
             <span>GitHub</span>
@@ -297,11 +286,6 @@ function App() {
       <main>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="pulse-dot" aria-hidden="true" />
-              Private by design · OCR in your browser
-            </div>
-
             <h1 id="hero-title">
               Every photo,
               <br />
@@ -309,65 +293,16 @@ function App() {
             </h1>
 
             <p className="hero-lead">
-              Turn receipts, notes and labels into clean, editable text. Drop in a whole batch
-              and let SnapRead do the reading.
+              Turn receipts, notes and labels into clean, editable text. Drop in a batch and let
+              SnapRead read it.
             </p>
 
-            <ul className="hero-points">
-              <li>
-                <span className="point-check" aria-hidden="true">
-                  <Check size={13} strokeWidth={3} />
-                </span>
-                Upload up to 20 images at once
-              </li>
-              <li>
-                <span className="point-check" aria-hidden="true">
-                  <Check size={13} strokeWidth={3} />
-                </span>
-                Images stay on your device
-              </li>
-              <li>
-                <span className="point-check" aria-hidden="true">
-                  <Check size={13} strokeWidth={3} />
-                </span>
-                Copy or download every result
-              </li>
-            </ul>
+            <p className="hero-meta">
+              Up to 20 images at once. Copy or download every result.
+            </p>
           </div>
 
           <div className="panel-stage" id="workspace">
-            <div className="receipt-strip strip-a" aria-hidden="true">
-              <span className="strip-brand">SNAPREAD</span>
-              <span className="strip-sub">MARKET RECEIPT</span>
-              <i />
-              <p>
-                <span>MIXED MILK</span>
-                <b>1</b>
-              </p>
-              <p>
-                <span>FAT</span>
-                <b>8.50</b>
-              </p>
-              <p>
-                <span>SNF</span>
-                <b>8.70</b>
-              </p>
-              <p>
-                <span>QTY</span>
-                <b>1.17</b>
-              </p>
-              <p>
-                <span>RATE</span>
-                <b>62.92</b>
-              </p>
-              <i />
-              <p className="strip-total">
-                <span>TOTAL</span>
-                <b>73.62</b>
-              </p>
-              <small>THANK YOU</small>
-            </div>
-
             <UploadPanel
               hasImages={items.length > 0}
               isBusy={isBusy}
@@ -375,26 +310,10 @@ function App() {
               onLanguageChange={setLanguage}
               onBrowse={openFilePicker}
             />
-
-            <div className="receipt-strip strip-b" aria-hidden="true">
-              <span className="strip-brand">NOTE 02</span>
-              <span className="strip-sub">QUICK LIST</span>
-              <i />
-              <p>
-                <span>Milk</span>
-                <b>2 L</b>
-              </p>
-              <p>
-                <span>Bread</span>
-                <b>1</b>
-              </p>
-              <p>
-                <span>Eggs</span>
-                <b>6</b>
-              </p>
-              <i />
-              <small>SCANNED</small>
-            </div>
+            <p className="panel-footnote">
+              Your images are never uploaded. The OCR engine downloads once from a public CDN, then
+              your browser caches it.
+            </p>
           </div>
         </section>
 
@@ -402,7 +321,6 @@ function App() {
           <section className="workspace" id="results" ref={resultsRef} aria-labelledby="batch-title">
             <div className="workspace-head">
               <div>
-                <div className="section-kicker">YOUR BATCH</div>
                 <h2 id="batch-title" aria-live="polite">
                   {batchHeading}
                 </h2>
@@ -460,11 +378,10 @@ function App() {
             </div>
 
             <div className={`results-grid${items.length === 1 ? ' single' : ''}`}>
-              {items.map((item, index) => (
+              {items.map((item) => (
                 <ResultCard
                   key={item.id}
                   item={item}
-                  index={index}
                   copied={copied === item.id}
                   onTextChange={updateText}
                   onRemove={removeItem}
@@ -476,77 +393,10 @@ function App() {
             </div>
           </section>
         )}
-
-        <section className="steps-section" id="how-it-works" aria-labelledby="steps-title">
-          <div className="section-heading">
-            <div>
-              <div className="section-kicker">HOW IT WORKS</div>
-              <h2 id="steps-title">
-                Three steps. <em>Zero fuss.</em>
-              </h2>
-            </div>
-            <p className="section-note">
-              No account, no setup. Your first image can be read in under a minute.
-            </p>
-          </div>
-
-          <ol className="steps-grid">
-            <li>
-              <span className="step-num" aria-hidden="true">
-                01
-              </span>
-              <span className="step-icon" aria-hidden="true">
-                <Images size={20} />
-              </span>
-              <h3>Drop your images</h3>
-              <p>Pick as many as 20 photos at once. Each one joins the same batch.</p>
-            </li>
-            <li>
-              <span className="step-num" aria-hidden="true">
-                02
-              </span>
-              <span className="step-icon" aria-hidden="true">
-                <ScanText size={20} />
-              </span>
-              <h3>Let SnapRead work</h3>
-              <p>SnapRead reads each image in turn. Watch the progress on every card.</p>
-            </li>
-            <li>
-              <span className="step-num" aria-hidden="true">
-                03
-              </span>
-              <span className="step-icon" aria-hidden="true">
-                <Download size={20} />
-              </span>
-              <h3>Take the text</h3>
-              <p>Fix any mistakes, then copy one result or download the whole batch.</p>
-            </li>
-          </ol>
-        </section>
-
-        <section className="privacy-banner" id="privacy" aria-labelledby="privacy-title">
-          <div className="privacy-inner">
-            <span className="privacy-icon" aria-hidden="true">
-              <ShieldCheck size={28} />
-            </span>
-            <div>
-              <div className="section-kicker">PRIVATE BY DEFAULT</div>
-              <h2 id="privacy-title">Your images stay with you.</h2>
-              <p>
-                OCR runs inside your browser, so your photos are never uploaded to a server. The
-                OCR engine and language files download once from a public CDN. After that, your
-                browser keeps them in its cache.
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">
         <div className="footer-brand">
-          <span className="brand-mark brand-mark-small" aria-hidden="true">
-            <ScanLine size={16} strokeWidth={2.4} />
-          </span>
           <span>SnapRead</span>
           <span className="footer-tag">Made for paper piles.</span>
         </div>
@@ -554,9 +404,7 @@ function App() {
           <a href={REPO_URL} target="_blank" rel="noreferrer">
             Open source on GitHub
           </a>
-          <a href="#top">
-            Back to top <ArrowRight size={13} aria-hidden="true" />
-          </a>
+          <a href="#top">Back to top</a>
         </div>
       </footer>
 
@@ -573,16 +421,16 @@ function App() {
       {isDragging && (
         <div className="drop-overlay" aria-hidden="true">
           <div>
-            <ImagePlus size={44} />
-            <strong>Drop images anywhere</strong>
-            <span>They will be added to your batch and read in {language === 'eng' ? 'English' : 'your chosen language'}.</span>
+            <strong>Drop images to add them</strong>
+            <span>
+              They join this batch and run on this device in {languageLabel(language)}.
+            </span>
           </div>
         </div>
       )}
 
       {notice && (
         <div className={`toast ${notice.tone}`} role="status">
-          <CircleAlert size={17} aria-hidden="true" />
           <span>{notice.text}</span>
           <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss message">
             <X size={15} aria-hidden="true" />

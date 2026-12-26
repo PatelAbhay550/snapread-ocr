@@ -1,19 +1,16 @@
 import {
   Check,
   CircleAlert,
-  Clock,
   Copy,
   Download,
   LoaderCircle,
   RotateCcw,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { languageLabel, type OcrItem } from '../types';
 
 interface ResultCardProps {
   item: OcrItem;
-  index: number;
   copied: boolean;
   onTextChange: (id: string, text: string) => void;
   onRemove: (id: string) => void;
@@ -34,7 +31,6 @@ function formatDuration(ms: number): string {
 
 export function ResultCard({
   item,
-  index,
   copied,
   onTextChange,
   onRemove,
@@ -52,8 +48,7 @@ export function ResultCard({
     >
       <div className="card-head">
         <div className="thumb-wrap">
-          <img className="thumb" src={item.previewUrl} alt="" />
-          <span className="thumb-index">{String(index + 1).padStart(2, '0')}</span>
+          <img className="thumb" src={item.previewUrl} alt="" width={112} height={112} />
         </div>
 
         <div className="file-info">
@@ -80,10 +75,7 @@ export function ResultCard({
 
           {item.status === 'queued' && (
             <div className="status-row">
-              <span className="status-chip queued">
-                <Clock size={12} aria-hidden="true" />
-                Waiting
-              </span>
+              <span className="status-chip queued">Waiting</span>
               <span className="status-note">Next in line</span>
             </div>
           )}
@@ -105,10 +97,7 @@ export function ResultCard({
 
           {item.status === 'done' && (
             <div className="status-row">
-              <span className="status-chip done">
-                <Check size={12} aria-hidden="true" />
-                Read
-              </span>
+              <span className="status-chip done">Read</span>
               <span className="status-note">
                 {item.text
                   ? `${wordCount} ${wordCount === 1 ? 'word' : 'words'}${
@@ -121,10 +110,7 @@ export function ResultCard({
 
           {item.status === 'error' && (
             <div className="status-row">
-              <span className="status-chip error">
-                <CircleAlert size={12} aria-hidden="true" />
-                Failed
-              </span>
+              <span className="status-chip error">Failed</span>
               <button type="button" className="text-btn" onClick={() => onRetry(item.id)}>
                 <RotateCcw size={12} aria-hidden="true" />
                 Retry
@@ -144,7 +130,6 @@ export function ResultCard({
             <div className="skeleton-line" />
             <div className="skeleton-line" />
             <p className="pending-note">
-              <Sparkles size={14} aria-hidden="true" />
               {item.status === 'processing'
                 ? 'Finding words and lines. This can take a few seconds.'
                 : 'This image will start as soon as the one before it is done.'}
