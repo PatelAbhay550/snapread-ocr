@@ -2,6 +2,8 @@
 
 Bulk image OCR that runs in the browser. Upload several receipt, note or label photos at once and get clean, editable text for each one.
 
+**Live:** [snapread-ocr.vercel.app](https://snapread-ocr.vercel.app)
+
 No account. No server upload. Just text.
 
 ## Features
