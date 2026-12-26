@@ -8,7 +8,9 @@
     "node": ">=20.19.0"
   },
   "scripts": {
+    "predev": "node scripts/build-og-image.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/build-og-image.mjs",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"

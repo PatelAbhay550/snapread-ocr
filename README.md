@@ -63,7 +63,10 @@ src/
 public/
   robots.txt               Crawl rules and sitemap reference
   sitemap.xml              Sitemap for the live URL
-  og-image.jpg             Social share image
+  og-image.jpg             Social share image (generated at build time)
+scripts/
+  build-og-image.mjs       Builds og-image.jpg from the text parts in og-image/
+  og-image/                Base64 parts for the social share image
 DESIGN.md                  Visual direction and design tokens
 SEO.md                     SEO audit, keyword target and checks
 ```

@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-ssr
+public/og-image.jpg
 *.local
 .vercel
 .DS_Store

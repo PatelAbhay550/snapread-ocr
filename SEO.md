@@ -35,7 +35,7 @@ The page already serves this intent with a working tool. The changes below make 
 - Added `public/robots.txt` with a sitemap reference.
 - Added `public/sitemap.xml` with the canonical home URL.
 - Added a self-referencing canonical URL, robots meta tag, Open Graph tags, and Twitter card tags in `index.html`.
-- Added a 1200 by 630 social image at `public/og-image.jpg`.
+- Added a 500 by 263 social image at `public/og-image.jpg`.
 - Changed the title to `Free Image to Text OCR in Your Browser | SnapRead` (49 characters) and the meta description to 160 characters.
 - Changed the H1 to `Image to text, read in seconds.` and added `image OCR` to the first paragraph.
 - Added a short FAQ section with six questions about use, privacy, price, formats, export, and accuracy. This content gives the page useful depth and matches the structured data.
