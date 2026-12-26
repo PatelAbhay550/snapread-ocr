@@ -60,7 +60,12 @@ src/
     useOcrQueue.ts         OCR worker lifecycle, file validation and processing queue
   types.ts                 Shared types, limits and language list
   styles.css               Responsive styles and motion
+public/
+  robots.txt               Crawl rules and sitemap reference
+  sitemap.xml              Sitemap for the live URL
+  og-image.jpg             Social share image
 DESIGN.md                  Visual direction and design tokens
+SEO.md                     SEO audit, keyword target and checks
 ```
 
 ## Deploy to Vercel
