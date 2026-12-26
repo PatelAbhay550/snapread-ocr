@@ -4,18 +4,137 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f1e7" />
+    <title>Free Image to Text OCR in Your Browser | SnapRead</title>
     <meta
       name="description"
-      content="Upload several images at once and turn them into clean, editable text. Private browser-based OCR with no sign-up."
+      content="Turn receipts, notes, and labels into editable text with free browser-based image OCR. Read up to 20 images at once. No sign-up. Images never leave your device."
     />
-    <meta property="og:title" content="SnapRead — Every photo, read in seconds" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://snapread-ocr.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:site_name" content="SnapRead" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://snapread-ocr.vercel.app/" />
+    <meta property="og:title" content="Free Image to Text OCR in Your Browser | SnapRead" />
     <meta
       property="og:description"
-      content="Turn receipts, notes and labels into editable text. Upload up to 20 images at once. Your images stay on your device."
+      content="Turn receipts, notes, and labels into editable text. Read up to 20 images at once. Your images stay on your device."
     />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>SnapRead — Bulk image OCR in your browser</title>
+    <meta property="og:image" content="https://snapread-ocr.vercel.app/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SnapRead: image to text, read in seconds." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Image to Text OCR in Your Browser | SnapRead" />
+    <meta
+      name="twitter:description"
+      content="Turn receipts, notes, and labels into editable text. Read up to 20 images at once. Your images stay on your device."
+    />
+    <meta name="twitter:image" content="https://snapread-ocr.vercel.app/og-image.jpg" />
+    <meta name="twitter:image:alt" content="SnapRead: image to text, read in seconds." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://snapread-ocr.vercel.app/#website",
+            "url": "https://snapread-ocr.vercel.app/",
+            "name": "SnapRead",
+            "description": "Free browser-based image to text OCR for receipts, notes, labels, and scanned pages.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://snapread-ocr.vercel.app/#app",
+            "name": "SnapRead",
+            "url": "https://snapread-ocr.vercel.app/",
+            "description": "Turn receipts, notes, and labels into editable text with browser-based OCR. Read up to 20 images at once. Images stay on your device.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern web browser",
+            "browserRequirements": "Requires JavaScript and WebAssembly",
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "hi", "es", "fr", "de", "pt"],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Batch image OCR for up to 20 images",
+              "Editable extracted text",
+              "Copy or download results as text files",
+              "Support for PNG, JPG, WEBP, BMP, and GIF images",
+              "OCR runs in the browser without uploading images"
+            ],
+            "author": {
+              "@type": "Person",
+              "name": "Abhay Patel",
+              "url": "https://github.com/PatelAbhay550"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://snapread-ocr.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn an image into text?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drop one or more images into the upload panel, or click it to browse your files. SnapRead reads them one at a time and puts the editable text in a result box. Fix any mistakes, then copy the text or download it as a .txt file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my images uploaded to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. OCR runs in your browser with Tesseract.js, so your images stay on your device. The OCR engine and language data download once from a public CDN and are cached after that."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is SnapRead free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. SnapRead is free and open source, with no account and no paid tiers. There are no daily limits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which image formats and languages are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use PNG, JPG, WEBP, BMP, or GIF images up to 15 MB each, with up to 20 images in one batch. Text language can be English, Hindi, Spanish, French, German, or Portuguese."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit or export the OCR text?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Each result is editable before you export it. Copy one result, copy the whole batch, or download a single result or the full batch as a .txt file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate is the OCR?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clear photos of printed text work best. Accuracy depends on lighting, blur, contrast, and language. Review each result and fix mistakes in the text box before export. Handwriting may be less accurate."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
